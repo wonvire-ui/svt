@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEVENTEEN - 治愈时光</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --coral: #FF8A80;
+            --peach: #FFCCBC;
+            --cream: #FFF8E7;
+            --sunset: #FFAB91;
+            --lavender: #E1BEE7;
+            --sky: #B3E5FC;
+            --mint: #C8E6C9;
+            --rose: #F8BBD9;
+            --gold: #FFE082;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFF8E7 50%, #F3E5F5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 背景装饰 */
+        .bg-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bubble:nth-child(1) { width: 300px; height: 300px; background: rgba(255,138,128,0.15); top: 10%; left: -5%; animation-delay: 0s; }
+        .bubble:nth-child(2) { width: 200px; height: 200px; background: rgba(255,204,188,0.2); top: 60%; right: -3%; animation-delay: -5s; }
+        .bubble:nth-child(3) { width: 250px; height: 250px; background: rgba(225,190,231,0.15); bottom: 20%; left: 10%; animation-delay: -10s; }
+        .bubble:nth-child(4) { width: 180px; height: 180px; background: rgba(179,229,252,0.2); top: 30%; right: 15%; animation-delay: -15s; }
+        .bubble:nth-child(5) { width: 220px; height: 220px; background: rgba(255,224,130,0.15); bottom: 10%; right: 25%; animation-delay: -7s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(5deg); }
+            50% { transform: translate(-20px, 20px) rotate(-5deg); }
+            75% { transform: translate(20px, 30px) rotate(3deg); }
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(255,138,128,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--coral), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--coral), var(--lavender));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--coral);
+        }
+
+        /* Hero 区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            background: linear-gradient(rgba(255,248,247,0.85), rgba(255,248,247,0.9)),
+                        url('008tyBwAgy1i4zqix04tvj31400qon7r.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(255,255,255,0.3) 0%, 
+                rgba(255,255,255,0.6) 40%,
+                rgba(255,248,247,0.9) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--coral) 0%, var(--sunset) 50%, var(--lavender) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: shimmer 3s ease-in-out infinite;
+            background-size: 200% 100%;
+            text-shadow: 0 2px 20px rgba(255,138,128,0.3);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #888;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #999;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--coral);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--coral);
+            border-radius: 50%;
+            animation: scroll-dot 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        @keyframes scroll-dot {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 30px; }
+        }
+
+        /* 通用标题样式 */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--coral), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        /* 成员介绍区域 */
+        .members {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(255,138,128,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(255,138,128,0.2);
+        }
+
+        .member-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.4s ease;
+        }
+
+        .member-card:hover .member-image {
+            transform: scale(1.05);
+        }
+
+        .member-image-container {
+            overflow: hidden;
+            position: relative;
+            height: 320px;
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+        }
+
+        .member-image-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(transparent, rgba(255,255,255,0.9));
+        }
+
+        .member-info {
+            padding: 25px;
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .member-name-en {
+            font-size: 0.85rem;
+            color: var(--coral);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .member-unit {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .unit-hosu { background: rgba(255,138,128,0.15); color: var(--coral); }
+        .unit-hiphop { background: rgba(179,229,252,0.3); color: #0288D1; }
+        .unit-vocal { background: rgba(225,190,231,0.3); color: #7B1FA2; }
+        .unit-leader { background: rgba(255,224,130,0.3); color: #F57C00; }
+
+        .member-birthday {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .member-intro {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        /* 作品集区域 */
+        .discography {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(255,138,128,0.03) 100%);
+        }
+
+        .discography-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .album-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .album-tab {
+            padding: 12px 28px;
+            border: none;
+            background: white;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            color: #666;
+        }
+
+        .album-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,138,128,0.15);
+        }
+
+        .album-tab.active {
+            background: linear-gradient(135deg, var(--coral), var(--sunset));
+            color: white;
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .album-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .album-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 50px rgba(255,138,128,0.2);
+        }
+
+        .album-cover-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            overflow: hidden;
+        }
+
+        .album-cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .album-play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,138,128,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .album-card:hover .album-play-overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .album-card:hover .play-icon {
+            transform: scale(1);
+        }
+
+        .play-icon::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 20px solid var(--coral);
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 5px;
+        }
+
+        .album-info {
+            padding: 18px;
+        }
+
+        .album-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .album-year {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* 音乐播放器 */
+        .music-player {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.1);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            z-index: 999;
+        }
+
+        .music-player.show {
+            transform: translateY(0);
+        }
+
+        .player-cover {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .player-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .player-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .player-artist {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,138,128,0.1);
+        }
+
+        .control-btn.play-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--coral), var(--sunset));
+            color: white;
+        }
+
+        .control-btn.play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .control-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: #666;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 300px;
+        }
+
+        .progress-time {
+            font-size: 0.8rem;
+            color: #888;
+            min-width: 40px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 5px;
+            background: #eee;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--coral), var(--sunset));
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 5px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #eee;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            background: var(--coral);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* 留言板区域 */
+        .guestbook {
+            padding: 100px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .guestbook-form {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 50px rgba(255,138,128,0.1);
+            margin-bottom: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--coral);
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            background: linear-gradient(135deg, var(--coral), var(--sunset));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,138,128,0.3);
+        }
+
+        .messages-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .message-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 35px rgba(255,138,128,0.1);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .message-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--coral), var(--lavender));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .message-date {
+            font-size: 0.85rem;
+            color: #bbb;
+        }
+
+        .message-content {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .message-emoji {
+            font-size: 1.3rem;
+            margin-right: 8px;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, transparent, rgba(255,138,128,0.05));
+        }
+
+        footer p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: var(--coral);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            .members-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .album-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .music-player {
+                flex-wrap: wrap;
+                padding: 15px;
+            }
+
+            .progress-container {
+                width: 100%;
+                order: 1;
+            }
+
+            .guestbook-form {
+                padding: 25px;
+            }
+        }
+
+        /* 动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            fill: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* 单曲模态框 */
+        .track-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .track-modal.show {
+            display: flex;
+        }
+
+        .track-modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .track-modal-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--coral), var(--sunset));
+            color: white;
+        }
+
+        .track-modal-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-right: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .track-modal-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .track-modal-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .track-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .track-modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .track-modal-close svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .track-list {
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .track-item:hover {
+            background: linear-gradient(135deg, rgba(255,138,128,0.1), rgba(255,171,145,0.1));
+        }
+
+        .track-item.playing {
+            background: linear-gradient(135deg, rgba(255,138,128,0.15), rgba(255,171,145,0.15));
+        }
+
+        .track-number {
+            width: 30px;
+            font-size: 0.9rem;
+            color: #999;
+            text-align: center;
+        }
+
+        .track-item.playing .track-number {
+            color: var(--coral);
+        }
+
+        .track-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .track-title {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-item.playing .track-title {
+            color: var(--coral);
+        }
+
+        .track-artist {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .track-duration {
+            font-size: 0.85rem;
+            color: #bbb;
+            margin-left: 15px;
+        }
+
+        .track-play-icon {
+            width: 28px;
+            height: 28px;
+            margin-left: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .track-item:hover .track-play-icon {
+            opacity: 1;
+        }
+
+        .track-item.playing .track-play-icon {
+            opacity: 1;
+        }
+
+        /* 专辑封面增加点击提示 */
+        .album-click-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,138,128,0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .album-card:hover .album-click-hint {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decorations">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SEVENTEEN</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#members">成员</a></li>
+                <li><a href="#discography">作品</a></li>
+                <li><a href="#guestbook">留言</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">SEVENTEEN</h1>
+            <p class="hero-subtitle">13位少年，13种治愈力量</p>
+            <p class="hero-tagline">
+                用音乐传递温暖，用舞台绽放光芒。<br>
+                这里是Seventeen的治愈小窝，愿每一次相遇都能给你带来好心情。
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- 成员介绍 -->
+    <section class="members" id="members">
+        <h2 class="section-title fade-in">成员介绍</h2>
+        <p class="section-subtitle fade-in">13位各具特色的少年，用才华和热情创造奇迹</p>
+        
+        <div class="members-grid">
+            <!-- S.COUPS -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/酷.webp" alt="S.COUPS" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">崔胜澈</h3>
+                    <p class="member-name-en">S.COUPS</p>
+                    <span class="member-unit unit-leader">队长</span>
+                    <p class="member-unit unit-hiphop">Hip-Hop Team</p>
+                    <p class="member-birthday">🎂 1995.08.08</p>
+                    <p class="member-intro">队内的温暖队长，用灿烂笑容治愈每一个粉丝的存在。</p>
+                </div>
+            </div>
+
+            <!-- JEONGHAN -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/008tyBwAgy1i4yn9xxl0hj30u00k0n20.jpg" alt="JEONGHAN" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">尹净汉</h3>
+                    <p class="member-name-en">JEONGHAN</p>
+                    <span class="member-unit unit-vocal">Vocal Team</span>
+                    <p class="member-birthday">🎂 1995.10.04</p>
+                    <p class="member-intro">拥有天使般嗓音和温柔气质，是队内的治愈担当。</p>
+                </div>
+            </div>
+
+            <!-- JOSHUA -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/刷.webp" alt="JOSHUA" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">洪知秀</h3>
+                    <p class="member-name-en">JOSHUA</p>
+                    <span class="member-unit unit-vocal">Vocal Team</span>
+                    <p class="member-birthday">🎂 1995.12.30</p>
+                    <p class="member-intro">来自洛杉矶的阳光男孩，用温柔眼神融化你的心。</p>
+                </div>
+            </div>
+
+            <!-- JUN -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/jun.webp" alt="JUN" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">文俊辉</h3>
+                    <p class="member-name-en">JUN</p>
+                    <span class="member-unit unit-hosu">Performance Team</span>
+                    <p class="member-birthday">🎂 1996.06.10</p>
+                    <p class="member-intro">清冷帅气的脸庞下藏着一颗温柔的心，舞台上的他魅力四射。</p>
+                </div>
+            </div>
+
+            <!-- HOSHI -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/hoshi.webp" alt="HOSHI" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">权顺荣</h3>
+                    <p class="member-name-en">HOSHI</p>
+                    <span class="member-unit unit-hosu">Performance Team</span>
+                    <p class="member-birthday">🎂 1996.06.15</p>
+                    <p class="member-intro">小老虎般的活力，是团队的气氛制造机和舞台精灵。</p>
+                </div>
+            </div>
+
+            <!-- WONWOO -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/008lko3Ggy1hrwzlhnchmj323u35snpe.jpg" alt="WONWOO" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">全圆佑</h3>
+                    <p class="member-name-en">WONWOO</p>
+                    <span class="member-unit unit-hiphop">Hip-Hop Team</span>
+                    <p class="member-birthday">🎂 1996.07.17</p>
+                    <p class="member-intro">创作天才，用细腻的文字和旋律讲述动人故事。</p>
+                </div>
+            </div>
+
+            <!-- WOOZI -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/勋.webp" alt="WOOZI" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">李知勋</h3>
+                    <p class="member-name-en">WOOZI</p>
+                    <span class="member-unit unit-vocal">Vocal Team</span>
+                    <p class="member-birthday">🎂 1996.11.22</p>
+                    <p class="member-intro">团队的音乐核心，制作无数治愈人心的热门歌曲。</p>
+                </div>
+            </div>
+
+            <!-- DK -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/dk.webp" alt="DK" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">李硕珉</h3>
+                    <p class="member-name-en">DK</p>
+                    <span class="member-unit unit-vocal">Vocal Team</span>
+                    <p class="member-birthday">🎂 1997.02.18</p>
+                    <p class="member-intro">拥有让人沉醉的笑容和温暖歌声，是队内的阳光男孩。</p>
+                </div>
+            </div>
+
+            <!-- MINGYU -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/金珉奎.webp" alt="MINGYU" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">金珉奎</h3>
+                    <p class="member-name-en">MINGYU</p>
+                    <span class="member-unit unit-hiphop">Hip-Hop Team</span>
+                    <p class="member-birthday">🎂 1997.04.06</p>
+                    <p class="member-intro">高挑帅气的外貌下有着温暖的内心，是队内的视觉担当。</p>
+                </div>
+            </div>
+
+            <!-- THE8 -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/8.webp" alt="THE8" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">徐明浩</h3>
+                    <p class="member-name-en">THE 8</p>
+                    <span class="member-unit unit-hosu">Performance Team</span>
+                    <p class="member-birthday">🎂 1997.11.07</p>
+                    <p class="member-intro">来自中国的优雅舞者，用舞蹈诉说着独特的艺术语言。</p>
+                </div>
+            </div>
+
+            <!-- SEUNGKWAN -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/宽.webp" alt="SEUNGKWAN" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">夫胜宽</h3>
+                    <p class="member-name-en">SEUNGKWAN</p>
+                    <span class="member-unit unit-vocal">Vocal Team</span>
+                    <p class="member-birthday">🎂 1998.01.16</p>
+                    <p class="member-intro">拥有惊人唱功和搞笑天赋，是队内的开心果和暖心担当。</p>
+                </div>
+            </div>
+
+            <!-- VERNON -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/啵.webp" alt="VERNON" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">崔瀚率</h3>
+                    <p class="member-name-en">VERNON</p>
+                    <span class="member-unit unit-hiphop">Hip-Hop Team</span>
+                    <p class="member-birthday">🎂 1998.02.18</p>
+                    <p class="member-intro">韩法混血的独特魅力，率真直接的性格圈粉无数。</p>
+                </div>
+            </div>
+
+            <!-- DINO -->
+            <div class="member-card fade-in">
+                <div class="member-image-container">
+                    <img src="file:///D:/svt/灿.webp" alt="DINO" class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">李灿</h3>
+                    <p class="member-name-en">DINO</p>
+                    <span class="member-unit unit-hosu">Performance Team</span>
+                    <p class="member-birthday">🎂 1999.02.11</p>
+                    <p class="member-intro">忙内line的舞蹈担当，用努力和天赋证明自己的存在。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 单曲模态框 -->
+    <div class="track-modal" id="trackModal">
+        <div class="track-modal-content">
+            <div class="track-modal-header">
+                <img src="" alt="Cover" class="track-modal-cover" id="modalCover">
+                <div class="track-modal-info">
+                    <h3 id="modalAlbumTitle">专辑名称</h3>
+                    <p id="modalAlbumYear">2024</p>
+                </div>
+            </div>
+            <button class="track-modal-close" onclick="closeTrackModal()">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <div class="track-list" id="trackList">
+                <!-- 单曲将通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 作品集 -->
+    <section class="discography" id="discography">
+        <div class="discography-container">
+            <h2 class="section-title fade-in">作品集</h2>
+            <p class="section-subtitle fade-in">点击专辑查看单曲，感受Seventeen的音乐魅力</p>
+
+            <div class="album-tabs fade-in">
+                <button class="album-tab active" data-category="all">全部</button>
+                <button class="album-tab" data-category="mini">Mini Album</button>
+                <button class="album-tab" data-category="full">Full Album</button>
+                <button class="album-tab" data-category="special">Special</button>
+            </div>
+
+            <div class="album-grid" id="albumGrid">
+                <!-- 专辑将通过JS动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 留言板 -->
+    <section class="guestbook" id="guestbook">
+        <h2 class="section-title fade-in">治愈留言板</h2>
+        <p class="section-subtitle fade-in">写下你想说的话，与CARAT分享你的心情 💕</p>
+        
+        <div class="guestbook-form fade-in">
+            <form id="guestbookForm">
+                <div class="form-group">
+                    <label for="name">你的名字</label>
+                    <input type="text" id="name" placeholder="给自己取个好听的名字~" required>
+                </div>
+                <div class="form-group">
+                    <label for="emoji">心情emoji</label>
+                    <input type="text" id="emoji" placeholder="选择一个emoji表达你的心情 😊" maxlength="2">
+                </div>
+                <div class="form-group">
+                    <label for="message">想说的话</label>
+                    <textarea id="message" placeholder="写下你想对Seventeen或CARAT们说的话..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">✨ 发送治愈能量 ✨</button>
+            </form>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+            <!-- 留言将通过JS动态生成 -->
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>Made with <span class="heart">♥</span> for CARATs</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">© 2024 Seventeen Fan Page. All rights reserved.</p>
+    </footer>
+
+    <!-- 音乐播放器 -->
+    <div class="music-player" id="musicPlayer">
+        <img src="" alt="Cover" class="player-cover" id="playerCover">
+        <div class="player-info">
+            <p class="player-title" id="playerTitle">歌曲名称</p>
+            <p class="player-artist" id="playerArtist">SEVENTEEN</p>
+        </div>
+        <div class="player-controls">
+            <button class="control-btn" id="prevBtn" title="上一首">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button class="control-btn play-btn" id="playBtn" title="播放/暂停">
+                <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="control-btn" id="nextBtn" title="下一首">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+        </div>
+        <div class="progress-container">
+            <span class="progress-time" id="currentTime">0:00</span>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-time" id="totalTime">0:00</span>
+        </div>
+        <div class="volume-control">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#666"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+        </div>
+    </div>
+
+    <script>
+        // 专辑数据（含单曲列表）
+        const albums = [
+            {
+                title: 'seventeen',
+                category: 'mini',
+                year: '2015',
+                cover: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Beautiful', duration: '3:24', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+                    { title: 'Shining Diamond', duration: '3:15', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+                    { title: 'Rock', duration: '3:32', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+                    { title: 'Front', duration: '3:18', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' }
+                ]
+            },
+            {
+                title: 'LOVE&LETTER',
+                category: 'mini',
+                year: '2016',
+                cover: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Pretty U', duration: '3:22', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+                    { title: 'Engagement', duration: '3:45', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+                    { title: 'Say Yes', duration: '3:08', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' }
+                ]
+            },
+            {
+                title: 'Going Seventeen',
+                category: 'mini',
+                year: '2017',
+                cover: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Don\'t Wanna Cry', duration: '3:34', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+                    { title: 'If I', duration: '3:42', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' },
+                    { title: 'Crazy Hand', duration: '3:19', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3' },
+                    { title: 'Habit', duration: '3:55', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3' }
+                ]
+            },
+            {
+                title: 'TEEN, AGE',
+                category: 'full',
+                year: '2017',
+                cover: 'https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Clap', duration: '3:16', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3' },
+                    { title: 'Mansae', duration: '3:25', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3' },
+                    { title: 'Bring It', duration: '3:08', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3' },
+                    { title: 'Without You', duration: '3:44', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3' },
+                    { title: 'Flower', duration: '3:52', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3' }
+                ]
+            },
+            {
+                title: 'You Made My Dawn',
+                category: 'mini',
+                year: '2019',
+                cover: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Home', duration: '3:26', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+                    { title: 'Grown', duration: '3:18', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+                    { title: 'Let Me Hear You Say', duration: '3:35', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' }
+                ]
+            },
+            {
+                title: 'An Ode',
+                category: 'full',
+                year: '2019',
+                cover: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Fear', duration: '3:48', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+                    { title: 'Letting Go', duration: '4:02', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+                    { title: 'Happy Ending', duration: '3:22', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+                    { title: 'Snap Shoot', duration: '3:29', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' },
+                    { title: 'Network Love', duration: '3:15', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+                    { title: 'Back it Up', duration: '3:36', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' }
+                ]
+            },
+            {
+                title: 'Heng:garæ',
+                category: 'mini',
+                year: '2020',
+                cover: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Left & Right', duration: '3:27', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3' },
+                    { title: 'Doing Well', duration: '3:14', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3' },
+                    { title: 'My Dawg', duration: '3:42', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3' }
+                ]
+            },
+            {
+                title: '; (Semicolon)',
+                category: 'special',
+                year: '2020',
+                cover: 'https://images.unsplash.com/photo-1504898770365-14faca6a7320?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Home;Run', duration: '3:33', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3' },
+                    { title: 'One Day', duration: '3:48', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3' },
+                    { title: 'Together', duration: '3:22', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3' }
+                ]
+            },
+            {
+                title: 'Your Choice',
+                category: 'mini',
+                year: '2021',
+                cover: 'https://images.unsplash.com/photo-1484755560615-a4c64e778a6c?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Ready to Summer', duration: '3:19', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3' },
+                    { title: 'Heel', duration: '3:25', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+                    { title: 'Wave', duration: '3:38', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' }
+                ]
+            },
+            {
+                title: 'Attacca',
+                category: 'mini',
+                year: '2021',
+                cover: 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Rock with You', duration: '3:31', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+                    { title: '2 MINUS 1', duration: '3:24', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+                    { title: 'I\'m Perishing', duration: '3:18', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' }
+                ]
+            },
+            {
+                title: 'Face the Sun',
+                category: 'full',
+                year: '2022',
+                cover: 'https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'HOT', duration: '3:16', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+                    { title: 'DON\'T QUIT YOUR DAY JOB', duration: '3:42', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' },
+                    { title: 'Shadow', duration: '3:28', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+                    { title: 'Darl+ing', duration: '3:35', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' },
+                    { title: 'Cheers', duration: '3:44', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3' },
+                    { title: 'N/A', duration: '3:19', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3' },
+                    { title: 'Song of the Arts', duration: '4:05', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3' }
+                ]
+            },
+            {
+                title: 'SECTOR 17',
+                category: 'full',
+                year: '2022',
+                cover: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Fallin\' Flower', duration: '3:22', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3' },
+                    { title: 'Ah! Love', duration: '3:36', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3' },
+                    { title: 'Circle', duration: '3:28', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3' },
+                    { title: 'March', duration: '3:42', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3' }
+                ]
+            },
+            {
+                title: 'FML',
+                category: 'mini',
+                year: '2023',
+                cover: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Super', duration: '3:19', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+                    { title: 'Dust', duration: '3:34', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+                    { title: 'I Ain\'t见', duration: '3:28', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+                    { title: 'Dreams', duration: '3:45', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' }
+                ]
+            },
+            {
+                title: 'SEVENTEENTH HEAVEN',
+                category: 'mini',
+                year: '2023',
+                cover: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Sweets', duration: '3:26', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+                    { title: 'Monster', duration: '3:33', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+                    { title: 'Yawn', duration: '3:19', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' }
+                ]
+            },
+            {
+                title: 'SEVENTEEN Club',
+                category: 'special',
+                year: '2024',
+                cover: 'https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'Suпер', duration: '3:28', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+                    { title: 'Ego', duration: '3:15', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' },
+                    { title: 'L.M.L', duration: '3:42', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3' }
+                ]
+            },
+            {
+                title: 'BEST',
+                category: 'special',
+                year: '2024',
+                cover: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&h=400&fit=crop',
+                tracks: [
+                    { title: 'MAESTRO', duration: '3:35', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3' },
+                    { title: 'Spell', duration: '3:22', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3' },
+                    { title: 'Ready to Summer (2024)', duration: '3:48', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3' },
+                    { title: 'S Collection', duration: '4:15', audio: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3' }
+                ]
+            }
+        ];
+
+        // 初始化留言数据
+        let messages = [
+            { name: '小CARAT', emoji: '💎', content: 'Seventeen的每一首歌都能治愈我的心灵，希望他们永远在一起！', date: '2024-03-15' },
+            { name: '追星星的人', emoji: '⭐', content: '成为CARAT是我最幸福的事情，感谢Seventeen带给我力量。', date: '2024-03-10' },
+            { name: '治愈系少女', emoji: '🌸', content: '每天听他们的歌，感觉世界都变得温柔起来了。', date: '2024-03-08' }
+        ];
+
+        // 当前播放的歌曲
+        let currentTrack = null;
+
+        // 渲染专辑
+        function renderAlbums(category = 'all') {
+            const grid = document.getElementById('albumGrid');
+            const filteredAlbums = category === 'all'
+                ? albums
+                : albums.filter(album => album.category === category);
+
+            grid.innerHTML = filteredAlbums.map(album => `
+                <div class="album-card" data-album-index="${albums.indexOf(album)}">
+                    <div class="album-cover-container">
+                        <img src="${album.cover}" alt="${album.title}" class="album-cover">
+                        <div class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                        <span class="album-click-hint">点击查看单曲</span>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">${album.title}</h3>
+                        <p class="album-year">${album.year}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // 添加点击事件 - 打开单曲列表
+            document.querySelectorAll('.album-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const albumIndex = parseInt(card.dataset.albumIndex);
+                    openTrackModal(albumIndex);
+                });
+            });
+        }
+
+        // 打开单曲模态框
+        function openTrackModal(albumIndex) {
+            const album = albums[albumIndex];
+            const modal = document.getElementById('trackModal');
+            const cover = document.getElementById('modalCover');
+            const title = document.getElementById('modalAlbumTitle');
+            const year = document.getElementById('modalAlbumYear');
+            const trackList = document.getElementById('trackList');
+
+            cover.src = album.cover;
+            title.textContent = album.title;
+            year.textContent = album.year;
+
+            // 渲染单曲列表
+            trackList.innerHTML = album.tracks.map((track, index) => `
+                <div class="track-item ${currentTrack && currentTrack.title === track.title ? 'playing' : ''}"
+                     onclick="playTrack('${album.title}', ${index})">
+                    <span class="track-number">${index + 1}</span>
+                    <div class="track-info">
+                        <p class="track-title">${track.title}</p>
+                        <p class="track-artist">SEVENTEEN</p>
+                    </div>
+                    <span class="track-duration">${track.duration}</span>
+                    <svg class="track-play-icon" viewBox="0 0 24 24" fill="${currentTrack && currentTrack.title === track.title ? 'var(--coral)' : '#FF8A80'}">
+                        ${currentTrack && currentTrack.title === track.title
+                            ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+                            : '<path d="M8 5v14l11-7z"/>'}
+                    </svg>
+                </div>
+            `).join('');
+
+            modal.classList.add('show');
+
+            // 点击背景关闭
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    closeTrackModal();
+                }
+            };
+        }
+
+        // 关闭单曲模态框
+        function closeTrackModal() {
+            document.getElementById('trackModal').classList.remove('show');
+        }
+
+        // 播放单曲
+        function playTrack(albumTitle, trackIndex) {
+            const album = albums.find(a => a.title === albumTitle);
+            const track = album.tracks[trackIndex];
+
+            currentTrack = track;
+            playSong(track.audio, album.cover, track.title);
+
+            // 更新单曲列表的播放状态
+            const trackItems = document.querySelectorAll('.track-item');
+            trackItems.forEach((item, index) => {
+                if (index === trackIndex) {
+                    item.classList.add('playing');
+                    item.querySelector('.track-play-icon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                    item.querySelector('.track-play-icon').style.fill = 'var(--coral)';
+                } else {
+                    item.classList.remove('playing');
+                    item.querySelector('.track-play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+                    item.querySelector('.track-play-icon').style.fill = '#FF8A80';
+                }
+            });
+        }
+
+        // 渲染留言
+        function renderMessages() {
+            const container = document.getElementById('messagesContainer');
+            
+            if (messages.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+                        <p>还没有留言，快来写下第一条吧~</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = messages.map(msg => `
+                <div class="message-card">
+                    <div class="message-header">
+                        <div class="message-author">
+                            <div class="author-avatar">${msg.name[0]}</div>
+                            <span class="author-name">${msg.name}</span>
+                        </div>
+                        <span class="message-date">${msg.date}</span>
+                    </div>
+                    <p class="message-content"><span class="message-emoji">${msg.emoji}</span>${msg.content}</p>
+                </div>
+            `).join('');
+        }
+
+        // 音乐播放器功能
+        let currentAudio = null;
+        let isPlaying = false;
+        let currentSongIndex = -1;
+
+        function playSong(audioUrl, cover, title) {
+            const player = document.getElementById('musicPlayer');
+            const playerCover = document.getElementById('playerCover');
+            const playerTitle = document.getElementById('playerTitle');
+            
+            playerCover.src = cover;
+            playerTitle.textContent = title;
+            player.classList.add('show');
+
+            if (currentAudio) {
+                currentAudio.pause();
+            }
+
+            currentAudio = new Audio(audioUrl);
+            currentAudio.volume = document.getElementById('volumeSlider').value / 100;
+            
+            currentAudio.addEventListener('loadedmetadata', () => {
+                document.getElementById('totalTime').textContent = formatTime(currentAudio.duration);
+            });
+
+            currentAudio.addEventListener('timeupdate', () => {
+                const progress = (currentAudio.currentTime / currentAudio.duration) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+                document.getElementById('currentTime').textContent = formatTime(currentAudio.currentTime);
+            });
+
+            currentAudio.addEventListener('ended', () => {
+                playNext();
+            });
+
+            currentAudio.play();
+            isPlaying = true;
+            updatePlayIcon();
+
+            // 更新当前歌曲索引
+            const allCards = document.querySelectorAll('.album-card');
+            allCards.forEach((card, index) => {
+                if (card.dataset.audio === audioUrl) {
+                    currentSongIndex = index;
+                }
+            });
+        }
+
+        function togglePlay() {
+            if (!currentAudio) return;
+            
+            if (isPlaying) {
+                currentAudio.pause();
+            } else {
+                currentAudio.play();
+            }
+            isPlaying = !isPlaying;
+            updatePlayIcon();
+        }
+
+        function playNext() {
+            if (!currentTrack) return;
+            // 找到当前歌曲所在的专辑和索引
+            for (let i = 0; i < albums.length; i++) {
+                const trackIndex = albums[i].tracks.findIndex(t => t.title === currentTrack.title);
+                if (trackIndex !== -1) {
+                    const nextIndex = (trackIndex + 1) % albums[i].tracks.length;
+                    playTrack(albums[i].title, nextIndex);
+                    return;
+                }
+            }
+        }
+
+        function playPrev() {
+            if (!currentTrack) return;
+            // 找到当前歌曲所在的专辑和索引
+            for (let i = 0; i < albums.length; i++) {
+                const trackIndex = albums[i].tracks.findIndex(t => t.title === currentTrack.title);
+                if (trackIndex !== -1) {
+                    const prevIndex = (trackIndex - 1 + albums[i].tracks.length) % albums[i].tracks.length;
+                    playTrack(albums[i].title, prevIndex);
+                    return;
+                }
+            }
+        }
+
+        function updatePlayIcon() {
+            const playIcon = document.getElementById('playIcon');
+            if (isPlaying) {
+                playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+            } else {
+                playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+            }
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // 滚动动画
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                if (isVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // 留言板表单提交
+        document.getElementById('guestbookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const emoji = document.getElementById('emoji').value || '💕';
+            const content = document.getElementById('message').value;
+            
+            const newMessage = {
+                name: name,
+                emoji: emoji,
+                content: content,
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            messages.unshift(newMessage);
+            renderMessages();
+            this.reset();
+            
+            // 添加成功动画
+            const btn = this.querySelector('.submit-btn');
+            btn.textContent = '✨ 发送成功 ✨';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50, #8BC34A)';
+            setTimeout(() => {
+                btn.textContent = '✨ 发送治愈能量 ✨';
+                btn.style.background = 'linear-gradient(135deg, var(--coral), var(--sunset))';
+            }, 2000);
+        });
+
+        // 专辑标签切换
+        document.querySelectorAll('.album-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.album-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                renderAlbums(this.dataset.category);
+            });
+        });
+
+        // 播放器事件绑定
+        document.getElementById('playBtn').addEventListener('click', togglePlay);
+        document.getElementById('nextBtn').addEventListener('click', playNext);
+        document.getElementById('prevBtn').addEventListener('click', playPrev);
+        
+        document.getElementById('progressBar').addEventListener('click', function(e) {
+            if (!currentAudio) return;
+            const rect = this.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            currentAudio.currentTime = percent * currentAudio.duration;
+        });
+
+        document.getElementById('volumeSlider').addEventListener('input', function() {
+            if (currentAudio) {
+                currentAudio.volume = this.value / 100;
+            }
+        });
+
+        // 初始化
+        window.addEventListener('scroll', handleScrollAnimation);
+        window.addEventListener('load', () => {
+            renderAlbums();
+            renderMessages();
+            handleScrollAnimation();
+        });
+    </script>
+</body>
+</html>
